@@ -1,0 +1,516 @@
+PHOTO_B64=$(base64 -w 0 /mnt/user-data/uploads/profile_photo_sqr.png)
+
+cat > /mnt/user-data/outputs/umair-cv-nle.html << HTMLEOF
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Umair — Content & Marketing Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --app-bg:    #080A0F;
+  --panel-bg:  #10131C;
+  --panel-hd:  #181D2A;
+  --panel-bd:  #222840;
+  --track-bg:  #0C0F16;
+  --ruler-bg:  #090B11;
+  --txt:       #D8E2F0;
+  --txt-2:     #6E82A0;
+  --txt-3:     #354055;
+  --c1:        #F5A623;
+  --c1-bg:     rgba(245,166,35,.14);
+  --c2:        #3B82F6;
+  --c2-bg:     rgba(59,130,246,.14);
+  --c3:        #A855F7;
+  --c3-bg:     rgba(168,85,247,.14);
+  --c4:        #10B981;
+  --c4-bg:     rgba(16,185,129,.14);
+  --rec:       #EF4444;
+  --head: 'Plus Jakarta Sans', sans-serif;
+  --body: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+@page { size: A4 portrait; margin: 7mm 9mm; }
+*,*::before,*::after { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body { margin:0 auto; max-width:890px; background:var(--app-bg); padding:14px 10px 28px; font-family:var(--body); font-size:8.5pt; color:var(--txt); line-height:1.46; }
+
+/* ── ACTION BAR ── */
+.action-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:8px 16px; background:#0D1018; border:1px solid var(--panel-bd); border-radius:8px; gap:10px; flex-wrap:wrap; }
+.bar-links { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+.bar-link { color:var(--c1); text-decoration:none; font-weight:600; font-size:7.8pt; font-family:var(--mono); transition:color .15s; }
+.bar-link:hover { color:#fff; }
+.print-btn { background:var(--c1); color:#0D0F14; border:none; font-weight:700; font-family:var(--mono); font-size:7.8pt; padding:6px 16px; border-radius:5px; cursor:pointer; white-space:nowrap; transition:opacity .15s; letter-spacing:.4px; }
+.print-btn:hover { opacity:.82; }
+
+/* ── CV SHELL ── */
+.cv { border:1px solid var(--panel-bd); border-radius:8px; overflow:hidden; box-shadow:0 0 60px rgba(0,0,0,.6); }
+
+/* ── PANEL ── */
+.panel { background:var(--panel-bg); border-bottom:1px solid var(--panel-bd); overflow:hidden; }
+.panel:last-child { border-bottom:none; }
+.ph { background:var(--panel-hd); padding:4px 12px; border-bottom:1px solid var(--panel-bd); display:flex; justify-content:space-between; align-items:center; }
+.ph-title { font-family:var(--mono); font-size:6.5pt; color:var(--txt-3); text-transform:uppercase; letter-spacing:1.2px; }
+.ph-ctrl { font-family:var(--mono); font-size:7pt; color:var(--txt-3); display:flex; gap:8px; }
+.ph-dot { display:inline-block; width:8px; height:8px; border-radius:50%; }
+.ph-dot.red { background:#EF4444; }
+.ph-dot.amber { background:#F5A623; }
+.ph-dot.green { background:#10B981; }
+
+/* ── HEADER PANEL ── */
+.header-body { padding:16px 20px 0; display:flex; gap:22px; align-items:flex-start; }
+
+/* Viewfinder photo */
+.vf-wrap { flex-shrink:0; display:flex; flex-direction:column; align-items:center; gap:7px; }
+.vf-frame { position:relative; width:90px; height:90px; }
+.vf-frame img { width:90px; height:90px; border-radius:4px; object-fit:cover; display:block; filter:brightness(.95) contrast(1.04) saturate(1.05); }
+.vf-c { position:absolute; width:13px; height:13px; }
+.vf-c.tl { top:-4px; left:-4px; border-top:2px solid var(--c1); border-left:2px solid var(--c1); }
+.vf-c.tr { top:-4px; right:-4px; border-top:2px solid var(--c1); border-right:2px solid var(--c1); }
+.vf-c.bl { bottom:-4px; left:-4px; border-bottom:2px solid var(--c1); border-left:2px solid var(--c1); }
+.vf-c.br { bottom:-4px; right:-4px; border-bottom:2px solid var(--c1); border-right:2px solid var(--c1); }
+.vf-ch { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:14px; height:1px; background:rgba(245,166,35,.35); }
+.vf-cv { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:1px; height:14px; background:rgba(245,166,35,.35); }
+.rec-badge { display:flex; align-items:center; gap:5px; }
+.rec-dot { width:7px; height:7px; border-radius:50%; background:var(--rec); animation:blink 1.4s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.15} }
+.rec-txt { font-family:var(--mono); font-size:6.3pt; color:var(--rec); font-weight:700; letter-spacing:1.5px; }
+
+/* Name block */
+.name-block { flex-grow:1; min-width:0; }
+.name { font-family:var(--head); font-size:21pt; font-weight:800; color:#fff; margin:0 0 3px; letter-spacing:-.4px; line-height:1.08; }
+.name span { color:var(--c1); }
+.title-tag { font-family:var(--mono); font-size:7.3pt; color:var(--c1); letter-spacing:.6px; margin-bottom:11px; }
+.sep { color:var(--txt-3); margin:0 5px; }
+.contact-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px 18px; margin-bottom:8px; }
+.ci { font-size:7.8pt; color:var(--txt-2); }
+.ci a { color:var(--txt-2); text-decoration:none; transition:color .15s; }
+.ci a:hover { color:var(--c1); }
+.cl { color:var(--c1); font-weight:600; font-family:var(--mono); font-size:6.8pt; margin-right:4px; }
+.hlinks { display:flex; flex-wrap:wrap; gap:5px 16px; font-size:7.6pt; align-items:center; }
+.hl { color:var(--txt-3); font-family:var(--mono); font-size:6.8pt; }
+.hlinks a { color:var(--txt-2); text-decoration:none; font-weight:500; transition:color .15s; }
+.hlinks a:hover { color:var(--c1); }
+
+/* Timecode strip */
+.tc-strip { display:flex; margin-top:14px; background:var(--ruler-bg); border-top:1px solid var(--panel-bd); }
+.tc-block { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; border-right:1px solid var(--panel-bd); gap:2px; }
+.tc-block:last-child { border-right:none; }
+.tc-num { font-family:var(--mono); font-size:11.5pt; font-weight:700; color:var(--c1); line-height:1.1; letter-spacing:-.3px; }
+.tc-lbl { font-family:var(--mono); font-size:5.6pt; color:var(--txt-3); text-transform:uppercase; letter-spacing:.8px; text-align:center; }
+
+/* ── SUMMARY ── */
+.summary-inner { margin:10px 14px; padding:8px 13px; background:var(--c2-bg); border-left:3px solid var(--c2); border-radius:0 5px 5px 0; font-size:8.2pt; color:var(--txt-2); line-height:1.55; }
+.summary-inner strong { color:var(--txt); font-weight:600; }
+
+/* ── PROJECT BIN / SKILLS ── */
+.bin-grid { display:grid; grid-template-columns:repeat(3,1fr); }
+.bin-col { padding:8px 11px; border-right:1px solid var(--panel-bd); }
+.bin-col:last-child { border-right:none; }
+.bin-head { font-family:var(--mono); font-size:6.5pt; color:var(--txt-3); text-transform:uppercase; letter-spacing:.8px; margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid var(--panel-bd); display:flex; align-items:center; gap:5px; }
+.bin-head-icon { font-size:8pt; }
+.skill-row { display:flex; align-items:center; gap:6px; margin-bottom:3.5px; }
+.skill-sq { width:5px; height:5px; min-width:5px; border-radius:1px; flex-shrink:0; }
+.sk-amber { background:var(--c1); }
+.sk-blue  { background:var(--c2); }
+.sk-purple { background:var(--c3); }
+.skill-name { font-size:7.8pt; color:var(--txt-2); }
+
+/* ── TIMELINE ── */
+.tl-wrap { overflow:hidden; }
+.tl-ruler { display:flex; background:var(--ruler-bg); border-bottom:1px solid var(--panel-bd); padding-left:80px; }
+.yr { flex:1; font-family:var(--mono); font-size:6pt; color:var(--txt-3); padding:3px 0 3px 4px; border-left:1px solid var(--panel-bd); letter-spacing:-.2px; }
+.yr:first-child { border-left:none; }
+.track-row { display:flex; align-items:stretch; border-bottom:1px solid var(--panel-bd); height:24px; }
+.track-row:last-child { border-bottom:none; }
+.tl-lbl { width:80px; min-width:80px; display:flex; align-items:center; padding:0 8px; background:var(--panel-hd); border-right:1px solid var(--panel-bd); }
+.tl-lbl-txt { font-family:var(--mono); font-size:5.8pt; color:var(--txt-3); text-transform:uppercase; letter-spacing:.5px; line-height:1.2; }
+.tl-area { flex:1; position:relative; background:var(--track-bg); }
+.track-row:nth-child(even) .tl-area { background:#0A0D13; }
+/* subtle grid lines */
+.tl-area::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent, transparent calc(12.5% - 1px), rgba(34,40,64,.5) calc(12.5% - 1px), rgba(34,40,64,.5) 12.5%); pointer-events:none; }
+.clip { position:absolute; top:3px; bottom:3px; border-radius:3px; display:flex; align-items:center; padding:0 7px; overflow:hidden; border-left:3px solid; }
+.clip span { font-family:var(--mono); font-size:6pt; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:.2px; }
+.cl-amber { background:var(--c1-bg); border-color:var(--c1); }
+.cl-amber span { color:var(--c1); }
+.cl-blue  { background:var(--c2-bg); border-color:var(--c2); }
+.cl-blue  span { color:var(--c2); }
+.cl-purple { background:var(--c3-bg); border-color:var(--c3); }
+.cl-purple span { color:var(--c3); }
+.cl-green  { background:var(--c4-bg); border-color:var(--c4); }
+.cl-green  span { color:var(--c4); }
+
+/* ── EXPERIENCE DETAIL CARDS ── */
+.exp-cards { padding:9px 12px; display:flex; flex-direction:column; gap:6px; }
+.exp-card { border-left:3px solid; border-radius:0 6px 6px 0; padding:7px 11px; }
+.ec-amber  { border-color:var(--c1); background:var(--c1-bg); }
+.ec-blue   { border-color:var(--c2); background:var(--c2-bg); }
+.ec-purple { border-color:var(--c3); background:var(--c3-bg); }
+.ec-green  { border-color:var(--c4); background:var(--c4-bg); }
+.ec-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:2px; flex-wrap:wrap; }
+.ec-role { font-family:var(--head); font-size:8.7pt; font-weight:700; color:var(--txt); display:flex; align-items:center; gap:6px; }
+.play-ico { display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; min-width:15px; border-radius:3px; font-size:6px; padding-left:1px; flex-shrink:0; }
+.pi-amber  { background:var(--c1); color:#0D0F14; }
+.pi-blue   { background:var(--c2); color:#fff; }
+.pi-purple { background:var(--c3); color:#fff; }
+.pi-green  { background:var(--c4); color:#0D0F14; }
+.ec-badge { font-family:var(--mono); font-size:6.8pt; font-weight:600; padding:2px 9px; border-radius:100px; white-space:nowrap; flex-shrink:0; }
+.eb-amber  { background:rgba(245,166,35,.18); color:var(--c1); }
+.eb-blue   { background:rgba(59,130,246,.18); color:var(--c2); }
+.eb-purple { background:rgba(168,85,247,.18); color:var(--c3); }
+.eb-green  { background:rgba(16,185,129,.18); color:var(--c4); }
+.ec-org { font-size:7.8pt; color:var(--txt-3); margin-bottom:4px; font-family:var(--mono); font-size:6.8pt; letter-spacing:.2px; }
+.ec-org a { color:inherit; text-decoration:none; }
+.ec-org a:hover { color:var(--c2); }
+.blist { margin:0; padding-left:13px; }
+.blist li { font-size:8pt; color:var(--txt-2); margin-bottom:2px; line-height:1.42; }
+
+/* ── EDUCATION + SIDEBAR ── */
+.edu-sidebar { display:grid; grid-template-columns:54% 46%; border-bottom:1px solid var(--panel-bd); }
+.edu-col { padding:10px 12px; border-right:1px solid var(--panel-bd); display:flex; flex-direction:column; gap:7px; }
+.side-col { padding:10px 12px; display:flex; flex-direction:column; gap:7px; }
+.edu-card { border-left:3px solid var(--c4); border-radius:0 6px 6px 0; padding:7px 11px; background:var(--c4-bg); }
+.edu-deg { font-family:var(--head); font-size:8.5pt; font-weight:700; color:var(--txt); margin-bottom:1px; }
+.edu-school { font-family:var(--mono); font-size:6.8pt; color:var(--c4); letter-spacing:.3px; }
+.edu-date { font-size:7.4pt; color:var(--txt-3); margin:1px 0 2px; font-family:var(--mono); font-size:6.5pt; }
+.cgpa { display:inline-block; background:rgba(16,185,129,.2); color:var(--c4); font-size:6.8pt; font-weight:700; font-family:var(--mono); padding:1.5px 7px; border-radius:4px; }
+.edu-note { font-size:7.4pt; color:var(--txt-3); margin-top:3px; }
+.side-card { background:var(--panel-hd); border:1px solid var(--panel-bd); border-radius:6px; padding:8px 11px; }
+.side-head { font-family:var(--mono); font-size:6.5pt; color:var(--txt-3); text-transform:uppercase; letter-spacing:.9px; margin-bottom:5px; padding-bottom:4px; border-bottom:1px solid var(--panel-bd); }
+.side-body { font-size:8pt; color:var(--txt-2); line-height:1.5; }
+.track-dot { display:inline-block; width:6px; height:6px; border-radius:1px; margin-right:6px; vertical-align:middle; }
+
+/* ── QR EXPORT PANEL ── */
+.qr-body { padding:10px 14px; }
+.qr-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.qr-item { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.qr-img { width:68px; height:68px; border-radius:5px; border:1px solid var(--panel-bd); background:var(--panel-hd); display:block; }
+.qr-title { font-family:var(--mono); font-size:7pt; font-weight:600; color:var(--txt); text-align:center; }
+.qr-sub { font-size:6.5pt; color:var(--c2); font-weight:500; text-decoration:none; text-align:center; display:block; font-family:var(--mono); }
+.qr-sub:hover { text-decoration:underline; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:600px) {
+  .header-body { flex-direction:column; align-items:center; text-align:center; }
+  .contact-grid { grid-template-columns:1fr; text-align:center; }
+  .hlinks { justify-content:center; }
+  .tc-strip, .bin-grid { flex-direction:column; }
+  .bin-col { border-right:none; border-bottom:1px solid var(--panel-bd); }
+  .edu-sidebar { grid-template-columns:1fr; }
+  .edu-col { border-right:none; border-bottom:1px solid var(--panel-bd); }
+  .qr-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background:var(--app-bg); padding:0; max-width:100%; }
+  .action-bar { display:none; }
+  .cv { box-shadow:none; border-radius:0; }
+  .rec-dot { animation:none !important; }
+  .panel { break-inside:avoid; }
+  .exp-card, .edu-card { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ACTION BAR -->
+<div class="action-bar">
+  <div class="bar-links">
+    <a href="https://umairyaseenjutt.github.io/umair.resume/" target="_blank" class="bar-link">🌐 Live Portfolio CV</a>
+    <a href="https://fiverr.com/umairyaseenjutt" target="_blank" class="bar-link">⭐ Fiverr — 800+ Orders · 400+ 5★</a>
+    <a href="https://www.upwork.com/freelancers/umairyaseenjutt?mp_source=share" target="_blank" class="bar-link">🏆 Upwork Top-Rated</a>
+  </div>
+  <button class="print-btn" onclick="window.print()">📥 EXPORT / SAVE PDF</button>
+</div>
+
+<div class="cv">
+
+  <!-- ═══ HEADER PANEL ═══ -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title">Source Monitor — Muhammad Umair.cv</span>
+      <div class="ph-ctrl">
+        <span class="ph-dot red"></span>
+        <span class="ph-dot amber"></span>
+        <span class="ph-dot green"></span>
+      </div>
+    </div>
+    <div class="header-body">
+      <!-- VIEWFINDER PHOTO -->
+      <div class="vf-wrap">
+        <div class="vf-frame">
+          <img src="data:image/png;base64,${PHOTO_B64}" alt="Muhammad Umair">
+          <div class="vf-c tl"></div>
+          <div class="vf-c tr"></div>
+          <div class="vf-c bl"></div>
+          <div class="vf-c br"></div>
+          <div class="vf-ch"></div>
+          <div class="vf-cv"></div>
+        </div>
+        <div class="rec-badge">
+          <div class="rec-dot"></div>
+          <span class="rec-txt">REC</span>
+        </div>
+      </div>
+      <!-- NAME + CONTACTS -->
+      <div class="name-block">
+        <h1 class="name">MUHAMMAD <span>UMAIR</span></h1>
+        <div class="title-tag">CONTENT &amp; MARKETING EXECUTIVE<span class="sep">//</span>VIDEO PRODUCER<span class="sep">//</span>BRAND STORYTELLER</div>
+        <div class="contact-grid">
+          <div class="ci"><span class="cl">LOC</span>Riyadh, Saudi Arabia</div>
+          <div class="ci"><span class="cl">WA&thinsp;</span><a href="https://wa.me/966536210490">+966 53 621 0490</a></div>
+          <div class="ci"><span class="cl">ML&thinsp;</span><a href="mailto:umairyaseenjutt@gmail.com">umairyaseenjutt@gmail.com</a></div>
+          <div class="ci"><span class="cl">LI&thinsp;</span><a href="https://linkedin.com/in/umairyaseenjutt" target="_blank">linkedin.com/in/umairyaseenjutt</a></div>
+        </div>
+        <div class="hlinks">
+          <span class="hl">PORTFOLIO //</span>
+          <a href="https://www.youtube.com/@mbastudio.online/playlists" target="_blank">🎬 Brand &amp; Social Video Playlists</a>
+          <a href="https://umairyaseenjutt.github.io/umair.resume/" target="_blank">📄 Interactive CV</a>
+        </div>
+      </div>
+    </div>
+    <!-- TIMECODE STATS STRIP -->
+    <div class="tc-strip">
+      <div class="tc-block"><span class="tc-num">07:00:00</span><span class="tc-lbl">YRS EXPERIENCE</span></div>
+      <div class="tc-block"><span class="tc-num">800+</span><span class="tc-lbl">CLIPS DELIVERED</span></div>
+      <div class="tc-block"><span class="tc-num">400+</span><span class="tc-lbl">5★ FIVERR REVIEWS</span></div>
+      <div class="tc-block"><span class="tc-num">200+</span><span class="tc-lbl">ENTERPRISE CLIENTS</span></div>
+      <div class="tc-block"><span class="tc-num">TOP&#8209;RATED</span><span class="tc-lbl">UPWORK BADGE</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ PROGRAM MONITOR — SUMMARY ═══ -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title">Program Monitor — Professional Summary</span>
+      <div class="ph-ctrl"><span style="font-family:var(--mono);font-size:6.5pt;color:var(--txt-3);">00:00:00:00</span></div>
+    </div>
+    <div class="summary-inner" style="margin:10px 14px;">
+      Creative, performance-driven <strong>Content &amp; Marketing Executive</strong> and <strong>Multimedia Creator</strong> with over 7 years of experience filming, editing, and executing high-engagement social video content, brand storytelling campaigns, and multi-channel D2C marketing initiatives. Combines an advanced academic foundation in <strong>Strategic Public Relations &amp; Advertising (MPhil track)</strong> with <strong>Consumer Psychology (BS, CGPA 3.47/4.00)</strong> to translate wellness and lifestyle products into scroll-stopping visual narratives. Proven track record executing 800+ global digital media projects (Fiverr 400+ 5★ reviews, Upwork Top-Rated), directing end-to-end video shoots, editing in CapCut and Adobe Premiere Pro, and crafting persuasive copy for product launches, Reels, TikToks, and email sequences. Based locally in <strong>Riyadh</strong> with deep insight into GCC consumer lifestyle trends.
+    </div>
+  </div>
+
+  <!-- ═══ PROJECT BIN — SKILLS ═══ -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title">Project Bin — Core Competencies &amp; Creative Toolkit</span>
+      <div class="ph-ctrl"><span style="font-family:var(--mono);font-size:6.5pt;color:var(--txt-3);">12 ASSETS</span></div>
+    </div>
+    <div class="bin-grid">
+      <div class="bin-col">
+        <div class="bin-head"><span class="bin-head-icon">🎬</span>VIDEO PRODUCTION</div>
+        <div class="skill-row"><span class="skill-sq sk-amber"></span><span class="skill-name">Short-Form Video (Reels / TikTok)</span></div>
+        <div class="skill-row"><span class="skill-sq sk-amber"></span><span class="skill-name">Behind-The-Scenes (BTS) Formats</span></div>
+        <div class="skill-row"><span class="skill-sq sk-amber"></span><span class="skill-name">Mobile &amp; Studio Filming</span></div>
+        <div class="skill-row"><span class="skill-sq sk-amber"></span><span class="skill-name">Visual Storyboarding</span></div>
+        <div class="skill-row"><span class="skill-sq sk-amber"></span><span class="skill-name">Social Trend Adaptation</span></div>
+        <div class="skill-row"><span class="skill-sq sk-amber"></span><span class="skill-name">Influencer Collaboration</span></div>
+      </div>
+      <div class="bin-col">
+        <div class="bin-head"><span class="bin-head-icon">🛠</span>EDITING SUITE</div>
+        <div class="skill-row"><span class="skill-sq sk-blue"></span><span class="skill-name">CapCut</span></div>
+        <div class="skill-row"><span class="skill-sq sk-blue"></span><span class="skill-name">Adobe Premiere Pro</span></div>
+        <div class="skill-row"><span class="skill-sq sk-blue"></span><span class="skill-name">Adobe After Effects</span></div>
+        <div class="skill-row"><span class="skill-sq sk-blue"></span><span class="skill-name">Canva</span></div>
+        <div class="skill-row"><span class="skill-sq sk-blue"></span><span class="skill-name">Camtasia</span></div>
+        <div class="skill-row"><span class="skill-sq sk-blue"></span><span class="skill-name">Audio Enhancement &amp; Mastering</span></div>
+      </div>
+      <div class="bin-col">
+        <div class="bin-head"><span class="bin-head-icon">📈</span>MARKETING &amp; STRATEGY</div>
+        <div class="skill-row"><span class="skill-sq sk-purple"></span><span class="skill-name">D2C Lifestyle Copywriting</span></div>
+        <div class="skill-row"><span class="skill-sq sk-purple"></span><span class="skill-name">Email Marketing Campaigns</span></div>
+        <div class="skill-row"><span class="skill-sq sk-purple"></span><span class="skill-name">Product Launch Messaging</span></div>
+        <div class="skill-row"><span class="skill-sq sk-purple"></span><span class="skill-name">Consumer Psychology</span></div>
+        <div class="skill-row"><span class="skill-sq sk-purple"></span><span class="skill-name">Engagement Analytics</span></div>
+        <div class="skill-row"><span class="skill-sq sk-purple"></span><span class="skill-name">Generative AI Workflows</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TIMELINE — EXPERIENCE ═══ -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title">Timeline — Professional Experience &amp; Brand Campaigns</span>
+      <div class="ph-ctrl">
+        <span>◀◀</span><span>▶</span><span>▶▶</span><span>✂</span>
+      </div>
+    </div>
+    <!-- Ruler: 2018–2026 = 8 equal columns -->
+    <div class="tl-wrap">
+      <div class="tl-ruler">
+        <div class="yr">2018</div>
+        <div class="yr">2019</div>
+        <div class="yr">2020</div>
+        <div class="yr">2021</div>
+        <div class="yr">2022</div>
+        <div class="yr">2023</div>
+        <div class="yr">2024</div>
+        <div class="yr">2025 / NOW</div>
+      </div>
+      <!-- V1: Digital Video Content Producer 2018–now = 0%–100% -->
+      <div class="track-row">
+        <div class="tl-lbl"><span class="tl-lbl-txt">V1 · CONTENT<br>PRODUCER</span></div>
+        <div class="tl-area">
+          <div class="clip cl-amber" style="left:0%;width:100%;"><span>Digital Video Content Producer — Wondershare · Doratoon · Fiverr · Upwork</span></div>
+        </div>
+      </div>
+      <!-- V2: Content Marketing Specialist 2019–now = 12.5%–100% -->
+      <div class="track-row">
+        <div class="tl-lbl"><span class="tl-lbl-txt">V2 · MARKETING<br>SPECIALIST</span></div>
+        <div class="tl-area">
+          <div class="clip cl-blue" style="left:12.5%;width:87.5%;"><span>Content Marketing Specialist &amp; Video Producer — Freelance Brand Campaigns</span></div>
+        </div>
+      </div>
+      <!-- V3: ClinicHQ 2021–now = 37.5%–100% -->
+      <div class="track-row">
+        <div class="tl-lbl"><span class="tl-lbl-txt">V3 · BRAND<br>COMMS</span></div>
+        <div class="tl-area">
+          <div class="clip cl-purple" style="left:37.5%;width:62.5%;"><span>Brand Communications &amp; Digital Content Lead — ClinicHQ (US Healthcare)</span></div>
+        </div>
+      </div>
+      <!-- V4: CMTrading 2021–now = 37.5%–100% -->
+      <div class="track-row">
+        <div class="tl-lbl"><span class="tl-lbl-txt">V4 · E-LEARNING<br>EDITOR</span></div>
+        <div class="tl-area">
+          <div class="clip cl-green" style="left:37.5%;width:62.5%;"><span>E-Learning Multimedia Editor &amp; Course Producer — CMTrading Academy</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- DETAIL CARDS -->
+    <div class="exp-cards">
+
+      <div class="exp-card ec-amber">
+        <div class="ec-head">
+          <div class="ec-role"><span class="play-ico pi-amber">▶</span>Digital Video Content Producer &amp; Creator</div>
+          <span class="ec-badge eb-amber">2018 – PRESENT</span>
+        </div>
+        <div class="ec-org">GLOBAL TECHNOLOGY &amp; CREATOR BRANDS // <a href="https://www.youtube.com/WondershareDemoCreator" target="_blank">Wondershare DemoCreator</a> · Doratoon · Upwork · Fiverr</div>
+        <ul class="blist">
+          <li>Delivered 800+ digital video and marketing content projects with verified 5.0★ ratings on Fiverr (400+ reviews) and Top-Rated standing on Upwork.</li>
+          <li>Scripted and produced official visual content and product walkthroughs for global software brands, ensuring seamless brand consistency.</li>
+          <li>Monitored viral social media formats, audio trends, and platform algorithm updates to maximise organic reach and relevance.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card ec-blue">
+        <div class="ec-head">
+          <div class="ec-role"><span class="play-ico pi-blue">▶</span>Content Marketing Specialist &amp; Video Producer</div>
+          <span class="ec-badge eb-blue">2019 – PRESENT</span>
+        </div>
+        <div class="ec-org">FREELANCE // Digital Brand Campaigns &amp; Consumer Projects</div>
+        <ul class="blist">
+          <li>Concept, shoot, script, and edit high-impact short-form videos across Instagram, TikTok, and YouTube for lifestyle, consumer, and tech brands.</li>
+          <li>Execute end-to-end mobile and camera shoots, managing scene lighting, audio clarity, and creative behind-the-scenes formats.</li>
+          <li>Produce fast-paced social edits with CapCut, Premiere Pro, and After Effects — rhythmic pacing, motion text, and trending sounds.</li>
+          <li>Craft high-converting copy for social captions, multi-sequence promotional emails, and brand product drops that drive community engagement.</li>
+          <li>Analyze post analytics and audience retention graphs to refine content hooks, visual formats, and posting cadences.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card ec-purple">
+        <div class="ec-head">
+          <div class="ec-role"><span class="play-ico pi-purple">▶</span>Brand Communications &amp; Digital Content Lead</div>
+          <span class="ec-badge eb-purple">2021 – PRESENT (3+ YRS)</span>
+        </div>
+        <div class="ec-org">CLINICHQ // <a href="https://clinichq.com/" target="_blank">clinichq.com</a> — US Healthcare Brand · Contract via Founder Gina Clemmer</div>
+        <ul class="blist">
+          <li>Directed digital brand storytelling, visual social content, and multi-channel communications across a sustained 3+ year advisory engagement.</li>
+          <li>Applied consumer psychology principles to develop high-trust visual content that boosted community engagement and brand loyalty.</li>
+          <li>Authored complete digital education media libraries and managed executive announcements for nationwide facility partners.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card ec-green">
+        <div class="ec-head">
+          <div class="ec-role"><span class="play-ico pi-green">▶</span>E-Learning Multimedia Editor &amp; Course Producer</div>
+          <span class="ec-badge eb-green">2021 – PRESENT</span>
+        </div>
+        <div class="ec-org">CMTRADING ACADEMY // <a href="https://academy.cmtrading.com/courses" target="_blank">academy.cmtrading.com</a> — International Brokerage &amp; Academy Platform</div>
+        <ul class="blist">
+          <li>Edited and produced structured educational masterclasses and video modules with high-retention motion graphics and audio mastering.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ EDUCATION + SIDEBAR ═══ -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title">Media Browser — Education &amp; Profile Details</span>
+    </div>
+    <div class="edu-sidebar">
+      <div class="edu-col">
+        <div class="edu-card">
+          <div class="edu-deg">MPhil in Public Relations &amp; Advertising</div>
+          <div class="edu-school">UNIVERSITY OF THE PUNJAB</div>
+          <div class="edu-date">OCT 2025 – MAY 2027</div>
+          <div class="edu-note">Focus: Consumer Behavior · Brand Strategy · Digital Marketing · Campaign Analytics</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-deg">Bachelor of Science in Psychology</div>
+          <div class="edu-school">UNIVERSITY OF SARGODHA</div>
+          <div class="edu-date">MAR 2020 – AUG 2024</div>
+          <span class="cgpa">CGPA: 3.47 / 4.00</span>
+          <div class="edu-note">Focus: Audience Motivation · Cognitive Processing · Social Perception</div>
+        </div>
+      </div>
+      <div class="side-col">
+        <div class="side-card">
+          <div class="side-head">Languages</div>
+          <div class="side-body">
+            <strong style="color:var(--txt);">English</strong> — Professional / Fluent (Primary Working Language)<br>
+            <strong style="color:var(--txt);">Arabic</strong> — Basic Working Knowledge<br>
+            <strong style="color:var(--txt);">Urdu</strong> — Native / Bilingual
+          </div>
+        </div>
+        <div class="side-card">
+          <div class="side-head">Verified Track Record</div>
+          <div class="side-body">
+            <div style="margin-bottom:4px;"><span class="track-dot" style="background:var(--c1);"></span>800+ Total Projects · Fiverr 400+ 5★ Reviews</div>
+            <div style="margin-bottom:4px;"><span class="track-dot" style="background:var(--c2);"></span>200+ Enterprise Clients · Upwork Top-Rated</div>
+            <div><span class="track-dot" style="background:var(--c3);"></span>3+ Years US Brand Communications — ClinicHQ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ EXPORT / QR ═══ -->
+  <div class="panel">
+    <div class="ph">
+      <span class="ph-title">Export — Scan to Connect &amp; Review Work</span>
+      <div class="ph-ctrl"><span style="font-family:var(--mono);font-size:6.5pt;color:var(--c4);">● READY TO EXPORT</span></div>
+    </div>
+    <div class="qr-body">
+      <div class="qr-grid">
+        <div class="qr-item">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fumairyaseenjutt.github.io%2Fumair.resume%2F&bgcolor=10131C&color=F5A623&qzone=2" alt="CV QR">
+          <div class="qr-title">Interactive CV</div>
+          <a href="https://umairyaseenjutt.github.io/umair.resume/" target="_blank" class="qr-sub">umair.resume</a>
+        </div>
+        <div class="qr-item">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Flinkedin.com%2Fin%2Fumairyaseenjutt&bgcolor=10131C&color=3B82F6&qzone=2" alt="LinkedIn QR">
+          <div class="qr-title">LinkedIn Profile</div>
+          <a href="https://linkedin.com/in/umairyaseenjutt" target="_blank" class="qr-sub">umairyaseenjutt</a>
+        </div>
+        <div class="qr-item">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.youtube.com%2F%40mbastudio.online%2Fplaylists&bgcolor=10131C&color=A855F7&qzone=2" alt="YouTube QR">
+          <div class="qr-title">Video Playlists</div>
+          <a href="https://www.youtube.com/@mbastudio.online/playlists" target="_blank" class="qr-sub">YouTube Channels</a>
+        </div>
+        <div class="qr-item">
+          <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwa.me%2F966536210490&bgcolor=10131C&color=10B981&qzone=2" alt="WhatsApp QR">
+          <div class="qr-title">WhatsApp Direct</div>
+          <a href="https://wa.me/966536210490" target="_blank" class="qr-sub">+966 53 621 0490</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.cv -->
+</body>
+</html>
